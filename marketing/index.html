@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="콘텐츠를 직접 만들고 숫자로 다시 고치는 김정서의 마케팅 포트폴리오">
+<meta property="og:title" content="김정서 마케팅 포트폴리오">
+<meta property="og:description" content="콘텐츠를 만들고, 숫자를 보고, 다시 고칩니다.">
+<meta property="og:image" content="https://jeongseo789-ai.github.io/portfolio/marketing/media/kw_graph.jpg">
+<meta property="og:type" content="website">
+<title>김정서 마케팅 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F2F3F6;--surface:#FFFFFF;--ink:#15171F;--muted:#5C6070;--line:#D9DCE4;
+  --accent:#2E4BF0;--marker:#7F92F5;--chip:#E6E9F7;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-poster:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#101219;--surface:#181B25;--ink:#ECEEF4;--muted:#9EA3B5;--line:#2A2E3B;--accent:#7D91FF;--marker:#5468D8;--chip:#232845;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101219;--surface:#181B25;--ink:#ECEEF4;--muted:#9EA3B5;--line:#2A2E3B;--accent:#7D91FF;--marker:#5468D8;--chip:#232845;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:var(--f-poster);font-size:22px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:22px;font-size:13px;font-weight:600;letter-spacing:.08em}
+.menu a{text-decoration:none;color:var(--muted)}
+.menu a:hover{color:var(--accent)}
+
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-family:var(--f-poster);font-weight:400;font-size:min(9vw,118px);line-height:.95;margin-top:14px}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.lede{font-size:clamp(17px,1.8vw,20px);margin-top:24px}
+.hero .me{width:82%;margin:0 auto}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.facts span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--chip)}
+
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 20px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:clamp(26px,3.2vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.stat b small{font-size:.5em;font-weight:600;margin-left:2px}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+
+section.case{padding:88px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sec-head .no{font:500 14px var(--f-mono);color:var(--accent)}
+.sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.body{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px}
+.steps{display:grid;gap:26px;align-content:start}
+.step h3{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.step p,.step li{font-size:16px}
+.step ul{margin-top:6px;padding-left:0;list-style:none;display:grid;gap:6px}
+.step li{padding-left:16px;position:relative}
+.step li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:2px;background:var(--marker)}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.result div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 14px 12px}
+.result b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.result span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.shots{display:grid;gap:12px;align-content:start}
+.shots.two{grid-template-columns:1fr 1fr}
+.shots figure{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shots figure.wide{grid-column:1/-1}
+.shots figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.links a{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--marker);padding-bottom:1px}
+.links a:hover{color:var(--accent)}
+
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.mini img{aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.mini .in{padding:18px 18px 20px;display:grid;gap:8px}
+.mini h3{font-size:18px;font-weight:700;line-height:1.4}
+.mini .tag{font-size:12.5px;color:var(--muted);font-weight:600}
+.mini p{font-size:15px}
+.mini .big{font-size:26px;font-weight:700;color:var(--accent);line-height:1.2}
+
+#career{padding:88px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
+.cols h3{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:12px}
+.list{list-style:none;display:grid;gap:14px}
+.list li{display:grid;grid-template-columns:118px 1fr;gap:12px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.list .d{font:500 13px var(--f-mono);color:var(--muted);padding-top:2px}
+.list small{display:block;color:var(--muted);font-size:13.5px}
+.tools{display:grid;gap:10px}
+.tools div{display:grid;grid-template-columns:118px 1fr;gap:12px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.tools b{font-size:13px;color:var(--muted);font-weight:600;padding-top:2px}
+
+footer{margin-top:96px;border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-top:56px;padding-bottom:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer h2{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.4}
+footer .mail{font:500 18px var(--f-mono);text-decoration:none;border-bottom:1.5px solid var(--marker)}
+footer .sub{font-size:14px;color:var(--muted);margin-top:10px}
+
+@media (max-width:860px){
+  .hero .wrap,.body,.cols{grid-template-columns:1fr}
+  .hero{padding:48px 0 40px}
+  .hero .me{width:56%;max-width:260px;order:-1;margin:0}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 14px;border-left:0;border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:0}
+  .stat:nth-child(odd){padding-left:0}
+  .minis{grid-template-columns:1fr}
+  .menu{display:none}
+  section.case{padding-top:64px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  .shots.two{grid-template-columns:1fr}
+  .list li,.tools div{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .topbar .menu{display:none}
+  section.case,#career{break-inside:auto;padding-top:40px}
+  .body,.mini,figure{break-inside:avoid}
+  footer{margin-top:40px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">KIM JEONGSEO</a>
+    <nav class="menu" aria-label="메뉴">
+      <a href="#cases">CASES</a><a href="#career">CAREER</a><a href="#contact">CONTACT</a><a href="../">VIDEO ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Kim Jeongseo · Marketing Portfolio 2026</p>
+      <h1>MAKE &amp;<br><span class="o">MEASURE</span></h1>
+      <p class="lede">콘텐츠를 직접 만들고, 숫자를 보고, 다시 고칩니다.<br>반복되는 일은 코드로 줄이는 마케터 김정서입니다.</p>
+      <div class="facts"><span>가천대 컴퓨터공학과</span><span>콘텐츠 기획·제작</span><span>그로스 실험</span><span>업무 자동화</span></div>
+    </div>
+    <img class="me" src="../media/portrait.png" alt="김정서 프로필 사진">
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>17.6<small>배</small></b><span>블로그 주간 방문자<br>129 → 2,277명, 3주</span></div>
+    <div class="stat"><b>6,200<small>회</small></b><span>AI 브리핑 인용<br>877회에서 열흘 만에</span></div>
+    <div class="stat"><b>92<small>곳</small></b><span>가천이음 제휴 매장<br>데이터 직접 구축</span></div>
+    <div class="stat"><b>122<small>만+</small></b><span>개인 유튜브 누적 조회<br>구독자 8.48천</span></div>
+  </div>
+</div>
+
+<div id="cases"></div>
+
+<!-- 01 -->
+<section class="case">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>블로그 그로스 실험, 황금키워드</h2></div>
+    <div class="meta"><span><b>역할</b> 개인 프로젝트 · 기획·실행·자동화 개발</span><span><b>기간</b> 2026.10.26 ~ 11.22 (4주)</span><span><b>소속</b> 가천대 아르테크네 프로젝트</span></div>
+    <div class="body">
+      <div class="steps">
+        <div class="step"><h3>문제</h3><p>대학생 식비를 줄이려고 맛집 체험단에 지원했지만, 체험단은 방문자가 많은 블로그부터 뽑습니다. 새 블로그는 시작점부터 불리했습니다.</p></div>
+        <div class="step"><h3>가설과 실행</h3>
+          <ul>
+            <li>상위 노출 글을 분석해 글쓰기 규칙으로 정리하고 매 글에 적용</li>
+            <li>사진·지도·본문을 자동으로 넣는 글 작성 도구를 직접 개발해 1편 작성 시간을 약 5분으로 단축</li>
+            <li>체험단 공고별 경쟁률을 분석해 당첨 확률이 높은 곳부터 신청</li>
+            <li>4주 동안 108편 발행, 검색 유입어와 유입 경로를 매주 확인</li>
+          </ul>
+        </div>
+        <div class="step"><h3>결과</h3>
+          <div class="result">
+            <div><b>129 → 2,277</b><span>주간 순방문자 (1→3주차)</span></div>
+            <div><b>877 → 6,200</b><span>AI 브리핑 인용 (10/31→11/10)</span></div>
+            <div><b>19건</b><span>체험단 선정</span></div>
+            <div><b>34.2만 원</b><span>절감한 비용</span></div>
+          </div>
+          <p class="note">4주차 순방문자는 1,618명입니다. 수치는 네이버 블로그 통계 기준이며, 절감 비용은 체험단으로 제공받은 메뉴·서비스 금액입니다.</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="media/kw_graph.jpg" alt="주차별 블로그 순방문자 그래프: 129명, 1,183명, 2,277명, 1,618명" loading="lazy"><figcaption>주차별 순방문자 수 (괄호는 조회수)</figcaption></figure>
+        <figure><img src="media/kw_rules.jpg" alt="상위 노출 글 분석을 글쓰기 규칙에 반영한 화면" loading="lazy"><figcaption>상위 글 분석 → 작성 규칙 반영</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="case">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>가천이음, 흩어진 제휴 혜택을 지도 하나로</h2></div>
+    <div class="meta"><span><b>역할</b> 팀장 · 기획·디자인·프론트엔드 개발·상인 섭외</span><span><b>기간</b> 2026.10 ~ 11 (6주)</span><span><b>팀</b> 4명 (개발 3명)</span></div>
+    <div class="body">
+      <div class="steps">
+        <div class="step"><h3>문제</h3><p>총학생회·단과대·학과가 맺은 제휴가 각자의 인스타그램에 흩어져 있어, 학생들은 혜택이 있는 가게에서도 모르고 제값을 냈습니다. 상인 입장에서는 제휴가 홍보로 이어지지 않았습니다.</p></div>
+        <div class="step"><h3>실행</h3>
+          <ul>
+            <li>기능정의서와 화면 28개 설계, 디자인 시스템 제작 후 React로 웹 직접 개발·배포</li>
+            <li>학생회 제휴 92곳을 모아 소속 단과대·학과별로 받을 수 있는 혜택만 보이게 구성</li>
+            <li>섭외 후보 38곳을 체험단 경험·네이버 리뷰 수·인스타 활동 기준으로 우선순위화</li>
+            <li>사장님 소개서 9장을 만들어 8곳 직접 방문, 거절 이유를 듣고 소개서에 반영</li>
+            <li>인스타 카드뉴스, 교내 A3 포스터(맛집 순위 QR), 에브리타임 홍보글로 학생 모집</li>
+            <li>체험단 성과를 학생 자가 입력 대신 추적 링크 유입과 게시 7일·30일 지표로 재도록 설계</li>
+          </ul>
+        </div>
+        <div class="step"><h3>결과</h3>
+          <div class="result">
+            <div><b>92곳</b><span>제휴 매장 데이터</span></div>
+            <div><b>8곳 → 2곳</b><span>방문 후 체험단 협업 확보</span></div>
+            <div><b>28개</b><span>설계·구현 화면</span></div>
+          </div>
+          <div class="links" style="margin-top:14px"><a href="https://gachon-ieum.vercel.app" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
+        </div>
+      </div>
+      <div class="shots two">
+        <figure class="wide"><img src="media/ieum_card1.jpg" alt="가천이음 인스타그램 카드뉴스 표지: 흩어진 제휴 혜택, 지도 하나로 찾자" loading="lazy"><figcaption>인스타 카드뉴스 (8장 중 표지)</figcaption></figure>
+        <figure><img src="media/ieum_poster.jpg" alt="가천이음 교내 A3 포스터" loading="lazy"><figcaption>교내 게시판 A3 포스터</figcaption></figure>
+        <figure><img src="media/ieum_visit.jpg" alt="카페에 방문해 사장님께 소개서와 웹 화면을 보여드리는 모습" loading="lazy"><figcaption>매장 방문 섭외</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="case">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">03</span><h2>참솔 김춘자 시인 개인 브랜딩</h2></div>
+    <div class="meta"><span><b>역할</b> 브랜딩·콘텐츠·웹 제작·운영 자동화 (1인)</span><span><b>기간</b> 2026.10 ~ 현재</span></div>
+    <div class="body">
+      <div class="steps">
+        <div class="step"><h3>상황</h3><p>꾸준히 시집을 내고 블로그와 독서모임을 운영하는 시인이지만, 온라인에서 작품과 활동을 한곳에서 볼 수 있는 창구가 없었습니다. 신간 《마음이 다닌 길 5》 출간에 맞춰 알릴 방법도 필요했습니다.</p></div>
+        <div class="step"><h3>실행</h3>
+          <ul>
+            <li>신간 소개 카드뉴스와 온라인 서점용 북카드(정방형) 제작</li>
+            <li>도서와 상품권을 제공하는 서평단 모집 기획과 모집 카드뉴스 제작</li>
+            <li>시를 AI 노래로 만들어 유튜브 플레이리스트로 공개</li>
+            <li>작품·시집·수상 이력을 모은 홈페이지 제작·배포</li>
+            <li>매주 올리는 독서토론 모임 회고를 시인이 직접 카드뉴스로 만들 수 있는 자동화 프로그램 개발</li>
+            <li>블로그 새 글의 맞춤법·사진 크기를 자동으로 정리하는 교정 도구 운영</li>
+          </ul>
+        </div>
+        <div class="step"><h3>돌아보기</h3><p>판매에 얼마나 기여했는지는 아직 재지 못했습니다. 다음 캠페인부터는 서점 링크에 추적 파라미터를 달아 콘텐츠별 유입을 따로 확인하려 합니다.</p>
+          <div class="links" style="margin-top:12px"><a href="https://choonja27.github.io/" target="_blank" rel="noopener">홈페이지 보기 ↗</a></div>
+        </div>
+      </div>
+      <div class="shots two">
+        <figure><img src="media/cs_review.jpg" alt="마음이 다닌 길 서평단 모집 카드뉴스 표지" loading="lazy"><figcaption>서평단 모집 카드뉴스</figcaption></figure>
+        <figure><img src="media/cs_bookcard.jpg" alt="마음이 다닌 길 온라인 서점 북카드" loading="lazy"><figcaption>온라인 서점 북카드</figcaption></figure>
+        <figure class="wide"><img src="media/cs_site.jpg" alt="참솔 김춘자 시인 홈페이지 첫 화면" loading="lazy"><figcaption>시인 홈페이지 choonja27.github.io</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="case">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">04</span><h2>채널 운영과 브랜드 콘텐츠</h2></div>
+    <div class="meta"><span><b>역할</b> 기획·촬영·편집·썸네일</span><span><b>기간</b> 2021 ~ 현재</span></div>
+    <div class="minis">
+      <div class="mini"><div class="in">
+        <span class="tag">대성마이맥 정병호T 홍보팀 · 2025.01 ~ 현재</span>
+        <h3>수학 강사 유튜브·인스타 운영</h3>
+        <p>강의를 보며 학생 반응이 클 장면을 골라 쇼츠로 다시 구성하고, 제목과 썸네일을 직접 만듭니다. 유튜브 제목 A/B 테스트도 설계해 운영하고 있습니다.</p>
+        <span class="big">7.71천</span><span class="tag">채널 구독자 (2026.11)</span>
+      </div></div>
+      <div class="mini"><div class="in">
+        <span class="tag">롯데GRS 영트렌드리포터 「먹잘알쓰」 2기 · 2026.04 ~ 10</span>
+        <h3>제품 PPL 숏폼 기획·제작</h3>
+        <p>브랜드 가이드에 맞춰 제품이 자연스럽게 드러나는 라이프스타일 숏폼을 월별 일정에 맞춰 기획하고 제작했습니다.</p>
+      </div></div>
+      <div class="mini"><div class="in">
+        <span class="tag">개인 유튜브 · 2021 ~</span>
+        <h3>검색 키워드로 시작한 채널</h3>
+        <p>중학생 때 사람들이 검색할 키워드를 노려 채널을 열었고, 첫 영상부터 1만 회를 넘겼습니다. 이후 여러 브랜드와 협업했습니다.</p>
+        <span class="big">8.48천 · 122만+</span><span class="tag">구독자 · 누적 조회수 (2026.11)</span>
+      </div></div>
+    </div>
+    <div class="links" style="margin-top:18px"><a href="../">영상 포트폴리오에서 작업 보기 ↗</a></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="case">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">05</span><h2>데이터로 시작하는 기획</h2></div>
+    <div class="minis">
+      <div class="mini"><img src="media/farm_cover.jpg" alt="집중농장 서비스 소개 발표 표지" loading="lazy"><div class="in">
+        <span class="tag">2026 간지톤 29팀 · 기획(Plan)</span>
+        <h3>집중농장: 번아웃 예방 집중 앱</h3>
+        <p>청년 번아웃 통계로 문제를 정의하고, 기존 집중 앱(Forest·열품타·Finch)과 비교해 "멈춰도 실패가 아닌 구조"를 기획했습니다. 재방문율 등 측정 지표까지 설계했습니다.</p>
+      </div></div>
+      <div class="mini"><img src="media/duo_cover.jpg" alt="듀오링고 소비자행동 마케팅 분석 발표 표지" loading="lazy"><div class="in">
+        <span class="tag">소비자행동 수업 · 3조 팀 분석</span>
+        <h3>듀오링고는 어떻게 '다시 찾는 앱'이 됐나</h3>
+        <p>국내 MAU 성장을 성공 기준으로 잡고, 이용자의 세 가지 장벽(관심·시작·지속)과 전략을 연결했습니다. 듀오링고가 공개한 연속 학습 A/B 테스트 결과를 근거로 들었습니다.</p>
+      </div></div>
+      <div class="mini"><div class="in">
+        <span class="tag">아르테크네 「CREW」 · CMO · 2026.04 ~ 06</span>
+        <h3>페이크도어 테스트로 시장 검증</h3>
+        <p>MCN 산업 데이터를 분석하고, 기능을 만들기 전에 랜딩 페이지로 실제 반응을 먼저 측정했습니다. 결과를 근거로 개발 우선순위를 정하고 B2B 제안서를 5개사에 보냈습니다.</p>
+        <span class="big">CTR 16.2%</span><span class="tag">전환율 25.6%</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- career -->
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">06</span><h2>경력 · 활동</h2></div>
+    <div class="cols">
+      <div>
+        <h3>EXPERIENCE</h3>
+        <ul class="list">
+          <li><span class="d">2025.01 ~</span><span>대성마이맥 수학 정병호T 홍보팀 조교<small>유튜브·인스타 콘텐츠 기획·편집, 제목·썸네일</small></span></li>
+          <li><span class="d">2026.04 ~ 10</span><span>롯데GRS 영트렌드리포터 「먹잘알쓰」 2기<small>제품 PPL 숏폼</small></span></li>
+          <li><span class="d">2026.03 ~ 07</span><span>Integri-Scan 그로스·마케팅 매니저<small>B2B 확장 전략, 경쟁 서비스 분석</small></span></li>
+          <li><span class="d">2025.04 ~ 09</span><span>하이브 스튜디오 PD·편집자<small>롱폼 브이로그·숏폼 기획·촬영·편집</small></span></li>
+          <li><span class="d">2026</span><span>UMC 11기 Web 파트 · 슬레이투<small>영상 제작자 협업 플랫폼 프론트엔드 개발, 데모데이 발표</small></span></li>
+          <li><span class="d">7기</span><span>상상대로 서울 대학생 서포터즈<small>브랜딩·영상 기획·제작</small></span></li>
+          <li><span class="d">2026.07</span><span>현대자동차 해피무브 글로벌 청년봉사단<small>인도네시아 해외봉사, 활동 브이로그 제작</small></span></li>
+          <li><span class="d">2025.06 ~ 08</span><span>KT&amp;G NSI 공공인재스쿨 3기<small>초·중학생 체험학습 프로그램 기획</small></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>AWARDS</h3>
+        <ul class="list">
+          <li><span class="d">최우수상</span><span>「꿈꾸는 기업메이커」 모의경영 프로젝트 (교내)</span></li>
+          <li><span class="d">최우수상</span><span>가천에 반하다</span></li>
+          <li><span class="d">우수상</span><span>내일의 아이DEAR 저출생 정책 제안 영상 공모전</span></li>
+          <li><span class="d">우수상</span><span>전공 융합 경진대회 「세상을 바꾸는 작은 제안」 (교내)</span></li>
+          <li><span class="d">우수상</span><span>숏하우</span></li>
+        </ul>
+        <h3 style="margin-top:36px">TOOLS</h3>
+        <div class="tools">
+          <div><b>데이터</b><span>Google Analytics, Vercel Analytics, 네이버 블로그 통계, 유튜브 스튜디오, 스프레드시트</span></div>
+          <div><b>자동화·웹</b><span>Node.js, Python, React, TypeScript, AI 도구(Claude 등)</span></div>
+          <div><b>디자인</b><span>Figma, 카드뉴스·포스터·제안서</span></div>
+          <div><b>영상</b><span>Premiere Pro, CapCut, 모션그래픽</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>콘텐츠와 숫자,<br>둘 다 놓치지 않는 마케터가 되겠습니다.</h2>
+      <p class="sub">영상 작업은 <a href="../">영상 포트폴리오</a>에 따로 모아 두었습니다.</p>
+    </div>
+    <a class="mail" href="mailto:jungsuh2006@naver.com">jungsuh2006@naver.com</a>
+  </div>
+</footer>
+</body>
+</html>
